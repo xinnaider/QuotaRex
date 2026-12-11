@@ -272,7 +272,7 @@ private enum MenuBarRenderer {
         let img = NSImage(size: size, flipped: false) { _ in
             var x = padX
             let capHeight = font.capHeight
-            let baselineY = (barHeight - capHeight) / 2.0 - font.descender - 0.5
+            let drawY = (barHeight - capHeight) / 2.0 + font.descender
             let iconY = (barHeight - iconSize) / 2.0
 
             for (idx, entry) in measured.enumerated() {
@@ -285,7 +285,6 @@ private enum MenuBarRenderer {
                 }
                 x += iconSize + iconTextGap
 
-                let drawY = baselineY + font.descender
                 attrStr.draw(at: NSPoint(x: x, y: drawY))
                 x += ceil(textSize.width)
 
